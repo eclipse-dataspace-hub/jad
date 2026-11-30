@@ -59,17 +59,23 @@ Next, we need to deploy a Gateway controller to allow access to services from ou
 popular choices, and we've opted for [Traefik](https://doc.traefik.io/traefik/setup/kubernetes/) in this case. We could
 have gone for Envoy, but Traefik is easier to set up and lighter-weight.
 
+First, install the custom resource definitions (CRDs) for the Gateway API. Traefik needs them when it starts:
+
+```shell
+kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+```
+
+Then, install Traefik:
+
 ```shell
 helm repo add traefik https://traefik.github.io/charts
 helm repo update
-helm upgrade --install --namespace traefik traefik traefik/traefik --create-namespace -f values.yaml
+helm upgrade --install --namespace traefik traefik traefik/traefik --version 43.0.0 --create-namespace -f values.yaml
 ```
 
-Then, install the custom resource definitions (CRDs) for the Gateway API:
-
-```shell
-kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.1/standard-install.yaml
-```
+> The version of the Gateway API CRDs and the version of the Traefik chart belong together. Traefik 3.8 (chart 43.x)
+> requires Gateway API 1.7 and does not support 1.5 anymore. With CRDs it does not support, Traefik serves no route at
+> all, and every request to the gateway is answered with a 404.
 
 #### Enable network access to services
 
@@ -240,7 +246,7 @@ sub-charts). Install the platform first and the dataspace profile second, into t
 
 ```shell
 # 1) the generic platform (ordered install/upgrade hooks handle bootstrap + generic seeding)
-# Note: if you would like to install a certain version of the platform, specify the --version 0.0.44 parameter
+# Note: if you would like to install a certain version of the platform, specify the --version 0.0.45 parameter
 helm upgrade --install core-platform oci://ghcr.io/eclipse-cfm/charts/core-platform-distribution \
   --namespace edc-v --create-namespace \
   --version <VERSION> \
@@ -614,7 +620,7 @@ The `HTTPRoute` hostnames are Helm values rather than hardcoded manifest fields.
 install time to match your DNS, e.g.:
 
 ```shell
-helm upgrade --install core-platform oci://ghcr.io/eclipse-cfm/charts/core-platform-distribution --version 0.0.44 \
+helm upgrade --install core-platform oci://ghcr.io/eclipse-cfm/charts/core-platform-distribution --version 0.0.45 \
   --namespace edc-v --create-namespace \
   --set global.host=jad.yourdomain.com \
   --set telemetry.grafana.host=grafana.yourdomain.com

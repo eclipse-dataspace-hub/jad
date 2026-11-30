@@ -66,15 +66,17 @@ jobs:
 
       - name: "Install Traefik Gateway controller"
         run: |-
+          # install the Gateway API CRDs first: Traefik needs them when it starts. The CRD version and the Traefik
+          # chart version belong together and are both pinned: Traefik 3.8 (chart 43.x) dropped the support for
+          # Gateway API 1.5 and requires 1.7, and with CRDs it does not support, it serves no route at all.
+          kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+
           helm repo add traefik https://traefik.github.io/charts
           helm repo update
-          helm upgrade --install --namespace traefik traefik traefik/traefik --create-namespace -f values.yaml
+          helm upgrade --install --namespace traefik traefik traefik/traefik --version 43.0.0 --create-namespace -f values.yaml
 
           # Wait for traefik to be ready
           kubectl rollout status deployment/traefik -n traefik --timeout=120s
-
-          # install Gateway API CRDs
-          kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.1/standard-install.yaml
 
           sleep 5 # to be safe
 
@@ -85,7 +87,7 @@ jobs:
           # Keep the version in sync with CPD_VERSION in run_e2e.sh — >= 0.0.17 for the
           # gateway-hostname DID scheme this repo's issuer/participant DIDs assume.
           helm upgrade --install core-platform oci://ghcr.io/eclipse-cfm/charts/core-platform-distribution \
-            --version 0.0.44 \
+            --version 0.0.45 \
             --namespace edc-v --create-namespace \
             -f platform-override-values.yaml \
             --wait --timeout 15m
