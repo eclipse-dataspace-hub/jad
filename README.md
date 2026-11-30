@@ -59,17 +59,23 @@ Next, we need to deploy a Gateway controller to allow access to services from ou
 popular choices, and we've opted for [Traefik](https://doc.traefik.io/traefik/setup/kubernetes/) in this case. We could
 have gone for Envoy, but Traefik is easier to set up and lighter-weight.
 
+First, install the custom resource definitions (CRDs) for the Gateway API. Traefik needs them when it starts:
+
+```shell
+kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+```
+
+Then, install Traefik:
+
 ```shell
 helm repo add traefik https://traefik.github.io/charts
 helm repo update
-helm upgrade --install --namespace traefik traefik traefik/traefik --create-namespace -f values.yaml
+helm upgrade --install --namespace traefik traefik traefik/traefik --version 43.0.0 --create-namespace -f values.yaml
 ```
 
-Then, install the custom resource definitions (CRDs) for the Gateway API:
-
-```shell
-kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.1/standard-install.yaml
-```
+> The version of the Gateway API CRDs and the version of the Traefik chart belong together. Traefik 3.8 (chart 43.x)
+> requires Gateway API 1.7 and does not support 1.5 anymore. With CRDs it does not support, Traefik serves no route at
+> all, and every request to the gateway is answered with a 404.
 
 #### Enable network access to services
 
