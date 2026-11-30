@@ -257,9 +257,13 @@ public class DataTransferEndToEndTest {
      * @param participantContextId Participant context for which the data plane should be registered.
      */
     private void registerDataPlane(String participantContextId) {
+        // the control plane rejects a token exchange profile without the issuer and the JWKS of the token exchange
+        // service: it needs them to validate the tokens of the data plane's signaling requests
         DataPlaneRegistration.register(MANAGEMENT_API_CLIENT, participantContextId,
                 Map.of("type", "oauth2_token_exchange",
                         "tokenExchangeEndpoint", "http://jwtlet.edc-v.svc.cluster.local:8080/token",
+                        "issuer", "http://jwtlet.edc-v.svc.cluster.local:8080",
+                        "jwksUri", "http://jwtlet.edc-v.svc.cluster.local:8080/.well-known/jwks.json",
                         "resource", participantContextId,
                         "scope", "signaling"));
     }
