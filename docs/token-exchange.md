@@ -456,6 +456,7 @@ The legacy coarse tiers satisfy requirements per their expansion (§4.2):
 | GET                 | `/participants/<pid>/credentialdefinitions/**` | `issuer-admin-api:credentialdefinitions:read`  |
 | POST, PUT, DELETE   | `/participants/<pid>/credentialdefinitions/**` | `issuer-admin-api:credentialdefinitions:write` |
 | GET, POST           | `/participants/<pid>/issuanceprocesses/**`     | `issuer-admin-api:issuanceprocesses:read`      |
+| GET                 | `/dcp-profiles`                                | `issuer-admin-api:read`                        |
 | GET                 | anything else (fallback)                       | `issuer-admin-api:read`                        |
 | any other method    | anything else (fallback)                       | `issuer-admin-api:write`                       |
 
