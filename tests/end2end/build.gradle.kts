@@ -26,6 +26,7 @@ dependencies {
     testImplementation(libs.jackson.annotations)
     testImplementation(libs.awaitility)
     testImplementation(libs.restAssured)
+    testImplementation(libs.restAssured.jsonPath)
     testImplementation(testFixtures(libs.edc.fixtures.mgmtapi))
     testImplementation(testFixtures(libs.edc.lib.core))
 
