@@ -171,6 +171,38 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ApiErrorDetail"
+  /v1/dcp-profiles:
+    get:
+      tags:
+        - Issuer Service DCP Profiles Admin API
+      description: "Lists the DCP profiles registered in the runtime, in registration order. A profile is 'enabled' if the issuer supports it."
+      operationId: getDcpProfiles
+      responses:
+        "200":
+          description: The DCP profiles.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DcpProfile"
+        "401":
+          description: "The request could not be completed, because either the authentication\
+            \ was missing or was not valid."
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiErrorDetail"
+        "403":
+          description: "The request could not be completed, because the required scope is missing."
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiErrorDetail"
   /v1/participants/{participantContextId}/credentialdefinitions/query:
     post:
       tags:
@@ -535,6 +567,17 @@ components:
           format: int64
         participantContextId:
           type: string
+    DcpProfile:
+      type: object
+      properties:
+        name:
+          type: string
+        format:
+          type: string
+        statusListType:
+          type: string
+        enabled:
+          type: boolean
     CredentialDefinitionDto:
       type: object
       properties:
@@ -543,8 +586,6 @@ components:
           items:
             type: string
         credentialType:
-          type: string
-        format:
           type: string
         id:
           type: string
@@ -556,6 +597,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/MappingDefinition"
+        profile:
+          type: string
+          description: "The DCP profile of the issued credentials, e.g. vc20-bssl/jwt. Optional if the issuer supports exactly one profile."
         rules:
           type: array
           items:
@@ -593,8 +637,6 @@ components:
           format: int64
         credentialType:
           type: string
-        format:
-          type: string
         id:
           type: string
         jsonSchema:
@@ -606,6 +648,8 @@ components:
           items:
             $ref: "#/components/schemas/MappingDefinition"
         participantContextId:
+          type: string
+        profile:
           type: string
         rules:
           type: array
