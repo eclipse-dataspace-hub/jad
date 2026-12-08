@@ -12,7 +12,7 @@ rsApi = "4.0.0"
 jersey = "4.0.3"
 swagger = "2.2.55"
 opentelemetry = "2.33.1"
-postgres = "42.7.14"
+postgres = "42.7.15"
 
 [libraries]
 # upstream EDC dependencies
