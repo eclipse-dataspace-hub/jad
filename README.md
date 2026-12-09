@@ -181,9 +181,10 @@ and now want to see it in action, please follow the following steps to build and
   kind load docker-image ghcr.io/eclipse-dataspace-hub/jad/dataplane:latest -n edcv
   ```
 
-  > Only the `dataplane` image is built from this repo. The control plane, IdentityHub and IssuerService are now
-  > provided by the [`platform-images`](https://github.com/eclipse-cfm/platform-images) project and pulled from GHCR by
-  > the Core Platform Distribution.
+  > Only the `dataplane` image is built from this repo. The control plane, IdentityHub and IssuerService images (and
+  > their database migration images) are published by EDC itself (`ghcr.io/eclipse-edc/<image>`, built in the
+  > [Connector](https://github.com/eclipse-edc/Connector) and [IdentityHub](https://github.com/eclipse-edc/IdentityHub)
+  > repositories) and pulled from GHCR by the Core Platform Distribution.
 
   or if you're a bash God:
 
