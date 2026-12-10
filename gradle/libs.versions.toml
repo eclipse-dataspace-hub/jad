@@ -27,7 +27,6 @@ edc-core-connector-participantcontext = { module = "org.eclipse.edc:participant-
 edc-junit = { module = "org.eclipse.edc:junit", version.ref = "edc" }
 edc-vault-hashicorp = { module = "org.eclipse.edc:vault-hashicorp", version.ref = "edc" }
 edc-lib-core = { module = "org.eclipse.edc:core-lib", version.ref = "edc" }
-edc-core-sql-bootstrapper = { module = "org.eclipse.edc:sql-bootstrapper", version.ref = "edc" }
 edc-core-http = { module = "org.eclipse.edc:http", version.ref = "edc" }
 edc-core-sql = { module = "org.eclipse.edc:sql-core", version.ref = "edc" }
 edc-core-connector = { module = "org.eclipse.edc:connector-core", version.ref = "edc" }

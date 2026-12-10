@@ -49,7 +49,6 @@ data:
   edc.datasource.default.url: {{ printf "jdbc:postgresql://%s:%v/dataplane" (include "cpd.pgHost" .) .Values.postgresql.connection.port | quote }}
   edc.datasource.default.user: "dp"
   edc.datasource.default.password: "dp"
-  edc.sql.schema.autocreate: "true"
 
   edc.iam.siglet.issuer: "siglet-issuer"
   edc.iam.siglet.jwks.url: {{ printf "http://%s:8080/keys" (include "cpd.fqdn" (dict "svc" "siglet" "ctx" $)) | quote }}
