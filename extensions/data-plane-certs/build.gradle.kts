@@ -27,7 +27,6 @@ dependencies {
     implementation(libs.edc.core.participantcontext.config)
     implementation(libs.jersey.multipart)
     implementation(libs.edc.lib.core)
-    implementation(libs.edc.core.sql.bootstrapper)
     implementation(libs.edc.core.sql)
     implementation(libs.edc.core.http)
     implementation(libs.edc.transaction.local)
