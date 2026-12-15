@@ -11,7 +11,7 @@ jackson-annotations = "2.23"
 rsApi = "4.0.0"
 jersey = "4.0.3"
 swagger = "2.2.55"
-opentelemetry = "2.33.1"
+opentelemetry = "2.34.0"
 postgres = "42.7.15"
 
 [libraries]
