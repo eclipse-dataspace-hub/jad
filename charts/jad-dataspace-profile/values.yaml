@@ -82,15 +82,23 @@ ui:
 # platform-override-values.yaml.
 # =============================================================================
 redline:
-  enabled: false
+  enabled: true
   image:
-    repo: metaform/redline
+    # Published by https://github.com/eclipse-dataspace-hub/redline; the
+    # chart's imageRegistry (ghcr.io) is prepended by the cpd.image helper.
+    repo: eclipse-dataspace-hub/redline
     tag: latest
   replicas: 1
   # imagePullPolicy overrides global.imagePullPolicy for this component (empty = use global)
   imagePullPolicy: ""
   # ServiceAccount created by the platform chart (jwtlet-mapped to "redline").
   serviceAccountName: redline
+  auth:
+    # Must match the issuer published by Keycloak and used by jad-ui.
+    issuerUri: http://keycloak.jad.localhost/realms/jad-dev
+    # Empty uses the Keycloak service in the release namespace (port 80).
+    # Override when Keycloak runs elsewhere or uses a different realm.
+    jwkSetUri: ""
   resources:
     requests:
       memory: "512Mi"

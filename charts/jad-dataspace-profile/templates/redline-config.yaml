@@ -23,7 +23,11 @@ metadata:
     app: redline
     {{- include "cpd.labels" . | nindent 4 }}
 data:
+  LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB: "DEBUG"
   SPRING_PROFILES_ACTIVE: "dev-pg"
+  # Match the issuer in browser tokens, but fetch signing keys via cluster DNS.
+  KEYCLOAK_ISSUER_URI: {{ .Values.redline.auth.issuerUri | quote }}
+  KEYCLOAK_JWK_SET_URI: {{ .Values.redline.auth.jwkSetUri | default (printf "http://%s/realms/jad-dev/protocol/openid-connect/certs" (include "cpd.fqdn" (dict "svc" "keycloak" "ctx" $))) | quote }}
   # The redlinedb database is JAD-specific: it is added to the platform's
   # postgresql.databases list via platform-override-values.yaml.
   DATABASE_URL: {{ printf "jdbc:postgresql://%s:%v/redlinedb" (include "cpd.pgHost" .) .Values.postgresql.connection.port | quote }}
