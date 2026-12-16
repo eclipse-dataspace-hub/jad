@@ -31,6 +31,8 @@ spec:
       app: redline
   template:
     metadata:
+      annotations:
+        checksum/redline-config: {{ include (print $.Template.BasePath "/redline-config.yaml") . | sha256sum | quote }}
       labels:
         app: redline
         platform: edcv
